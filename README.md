@@ -25,11 +25,11 @@ factor of 1.2 of the true price.
 ## Use it
 
 ```python
-# pip install -r requirements.txt   (GPU recommended)
+# pip install -r requirements.txt   (GPU recommended); run from the repository root
 from huggingface_hub import snapshot_download
 import sys
-root = snapshot_download("linsha1/flatlay-price-predictor")      # weights; the code here is the same
-sys.path.insert(0, root)
+sys.path.insert(0, "master_price_predictor")
+root = snapshot_download("linsha1/flatlay-price-predictor")      # the trained weights (state/)
 from sgnprice import Predictor
 import receipt, narrate
 
@@ -60,7 +60,10 @@ print(recs[0]["math"]["check"]); print(recs[0]["narration"]["text"])
 
 The core of the project, not the whole research codebase.
 
-| file | what it does | runs on its own |
+- **`master_price_predictor/`**: the master price predictor, i.e. the system that produced the published model.
+- **`data_curation/`**: how the dataset was built.
+
+| file (in `master_price_predictor/` unless noted) | what it does | runs on its own |
 |---|---|---|
 | `sgnprice.py` | the model: photo preparation, backbones, experts, regimes, combiners, ranges | yes, with the weights |
 | `receipt.py` | math receipts (TreeSHAP, dollar lines summing to the cent), logo tax, 36 visual tags | yes |
