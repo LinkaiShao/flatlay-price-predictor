@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.8.0+cu126
+transformers==4.56.2
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.1
+scikit-learn==1.9.1
+pillow==13.0.0
+pyarrow==26.0.1
+safetensors==0.8.0
+joblib==1.6.0
+pytest==9.2.0
+huggingface_hub==0.36.2

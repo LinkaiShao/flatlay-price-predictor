@@ -1,0 +1,21 @@
+# Default-deny release. Only source, documentation, tests and the two figures belong here.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/inference_api.py
+!/study/
+!/study/*.py
+!/tests/
+!/tests/test_*.py
+!/tests/__init__.py
+!/docs/
+!/docs/VALUATION_REPORT.md
+!/docs/BRAND_DETECTIVE_V2.md
+!/assets/
+!/assets/task2_valuation_summary.png
+!/assets/test_results_v2.png
+!/garment_upgrade/
+!/garment_upgrade/*.py
+!/docs/BRAND_TEST.md
+!/docs/PRICING_UPGRADES.md

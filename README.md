@@ -62,6 +62,7 @@ The core of the project, not the whole research codebase.
 
 - **`master_price_predictor/`**: the master price predictor, i.e. the system that produced the published model.
 - **`data_curation/`**: how the dataset was built.
+- **`garment_pricing_engine/`**: Wai Han's visual brand detective, calibrated external price catalogs, photo-conditioned fallback, and within-brand ranker (matches `waihankan/garment-pricing-engine@e7b0b26`; weights and tables on [Hugging Face](https://huggingface.co/waihan/garment-pricing-artifacts)).
 
 | file (in `master_price_predictor/` unless noted) | what it does | runs on its own |
 |---|---|---|
