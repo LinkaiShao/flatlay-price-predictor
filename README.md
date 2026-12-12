@@ -62,6 +62,11 @@ The core of the project, not the whole research codebase.
 
 - **`master_price_predictor/`**: the master price predictor, i.e. the system that produced the published model.
 - **`data_curation/`**: how the dataset was built.
+- **`brand_encoder/`**: Daixuan Li's brand encoder: tells brands it never trained on apart from 1 to 5 photos (5-shot,
+  128-way: 43.0% with logos grayed out, 48.4% with photo + brand name), and a fallback that prices a named brand outside
+  the master system's families and the external catalogs from its most similar known brands (typical miss 55.9% -> 49.8%,
+  brand-held-out; `brand_encoder/results/fallback_unseen_brands.md`). Standalone, not part of the published model (matches
+  `DaixuanLi/flatlay-brand-encoder@e1df486`; weights on [Hugging Face](https://huggingface.co/radagon213/flatlay-brand-encoder)).
 - **`garment_pricing_engine/`**: Wai Han's visual brand detective, calibrated external price catalogs, photo-conditioned fallback, and within-brand ranker (matches `waihankan/garment-pricing-engine@e7b0b26`; weights and tables on [Hugging Face](https://huggingface.co/waihan/garment-pricing-artifacts)).
 
 | file (in `master_price_predictor/` unless noted) | what it does | runs on its own |
@@ -88,4 +93,6 @@ codebase, and need the dataset, which is not redistributed here. They show exact
 - External price catalogs: Wai Han,
   [garment-pricing-artifacts](https://huggingface.co/waihan/garment-pricing-artifacts) /
   [garment-pricing-engine](https://github.com/waihankan/garment-pricing-engine).
+- Brand encoder: Daixuan Li, [flatlay-brand-encoder](https://huggingface.co/radagon213/flatlay-brand-encoder) /
+  [code](https://github.com/DaixuanLi/flatlay-brand-encoder).
 - Narrator: Jintong Hou, [garment-price-narrator](https://huggingface.co/Jintong11221177/garment-price-narrator).

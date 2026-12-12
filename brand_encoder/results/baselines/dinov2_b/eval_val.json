@@ -1,0 +1,32 @@
+{
+ "no_logo": {
+  "1shot_top1": 7.12,
+  "1shot_top5": 18.07,
+  "1shot_top1_macro": 10.55,
+  "5shot_top1": 8.69,
+  "5shot_top5": 25.06,
+  "5shot_top1_macro": 14.89,
+  "NMI": 29.11,
+  "ARI": 4.08,
+  "R1": 45.89,
+  "mAP_R": 4.42,
+  "pairAUC": 60.93,
+  "n_items": 6524,
+  "n_brands": 85
+ },
+ "with_logo": {
+  "1shot_top1": 7.26,
+  "1shot_top5": 18.61,
+  "1shot_top1_macro": 10.0,
+  "5shot_top1": 8.76,
+  "5shot_top5": 24.71,
+  "5shot_top1_macro": 14.78,
+  "NMI": 29.01,
+  "ARI": 3.94,
+  "R1": 46.51,
+  "mAP_R": 4.39,
+  "pairAUC": 60.84,
+  "n_items": 6723,
+  "n_brands": 85
+ }
+}

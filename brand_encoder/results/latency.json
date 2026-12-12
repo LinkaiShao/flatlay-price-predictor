@@ -1,0 +1,11 @@
+{
+ "load_models_s": 38.889,
+ "build_128_brands_x5_s": 78.336,
+ "query_b1_full_ms": 142.446,
+ "query_b1_photo_only_ms": 128.341,
+ "query_b1_ft_single_view_ms": 25.778,
+ "query_b32_full_per_img_ms": 117.397,
+ "query_b32_ft_single_view_per_img_ms": 18.372,
+ "peak_gpu_GB": 6.649,
+ "gpu": "NVIDIA TITAN RTX"
+}

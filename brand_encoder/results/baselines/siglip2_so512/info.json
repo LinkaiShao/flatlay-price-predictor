@@ -1,0 +1,1 @@
+{"kind": "oclip", "name": "('ViT-SO400M-16-SigLIP2-512', 'webli')", "size": [512, 512], "params_M": 428.8, "img_per_s": [21.2], "dim": 1152, "gpu_mem_GB": 4.6}
