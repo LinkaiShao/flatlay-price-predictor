@@ -1,9 +1,9 @@
 # Flat-lay price predictor
 
-**[Which white shirt costs $938?](docs/guess-the-price.md)** Pick the pricier item in three pairs, then compare your guesses with the model's.
-
 Give the model a front photo of a garment laid flat and its type. It predicts the list price and an 80% price range.
 You can also supply the brand or ask for a breakdown of the estimate in dollars and plain English.
+
+[See the photos, predictions and list prices](docs/qualitative-results.md) for ten garments, including two plain white shirts priced $776 apart.
 
 DAF CV final project (Linkai Shao, Jintong Hou, Wai Han, Daixuan Li). Trained weights:
 [huggingface.co/linsha1/flatlay-price-predictor](https://huggingface.co/linsha1/flatlay-price-predictor).
