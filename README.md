@@ -1,27 +1,28 @@
 # Flat-lay price predictor
 
-Give the model a front photo of a garment laid flat and its type. It predicts the list price and an 80% price range.
-You can also supply the brand or ask for a breakdown of the estimate in dollars and plain English.
+Give the model a front photo of a garment laid flat and tell it the garment type. It predicts the list price before discounts and gives an 80% price range. You can also supply the brand name or request a breakdown of the estimate in dollars.
 
-[See the photos, predictions and list prices](docs/qualitative-results.md) for ten garments, including two plain white shirts priced $776 apart.
+[Why did the model price a plain white shirt at $776?](docs/qualitative-results.md) See the breakdown and compare predictions with list prices for nine garments.
 
 DAF CV final project (Linkai Shao, Jintong Hou, Wai Han, Daixuan Li). Trained weights:
 [huggingface.co/linsha1/flatlay-price-predictor](https://huggingface.co/linsha1/flatlay-price-predictor).
 
 ## Results (held out)
 
-71,515 Farfetch garments (jacket, shirt, pants, shorts, dress; 1,977 brands). Every number comes from models that never
-saw the item.
+We tested 71,515 jackets, shirts, pants, shorts and dresses from 1,977 brands on Farfetch. We kept all colors of each test product together in the test set.
 
-| the model is given | test | typical miss (MdSA) | within 2x | 80% range coverage |
-|---|---|---:|---:|---:|
-| nothing (average price of the type) | known brands | 69.9% | | |
-| photo | known brands, new products | **22.7%** | 90.2% | 80.5% |
-| photo + brand name | known brands, new products | **16.7%** | 97.0% | 80.0% |
-| photo + a brand never seen, other shops' prices | unseen brands | **22.4%** | 95.3% | 80.4% |
+For familiar brands, **supplying the brand name reduced the typical error from 22.7% to 16.7%**. The last row shows a separate test on brands that were new to the model.
 
-MdSA is the median of how far off the prediction is, in either direction: 20% means half the predictions are within a
-factor of 1.2 of the true price.
+| What the model used | Brands | Typical error | Predictions within a factor of two | List prices inside the 80% range |
+|---|:---:|---:|---:|---:|
+| Median price for the garment type | Familiar | 69.9% | — | — |
+| Photo and garment type | Familiar | 22.7% | 90.2% | 80.5% |
+| Photo, garment type and brand name | Familiar | 16.7% | 97.0% | 80.0% |
+| Photo, garment type, brand name and prices from other shops | New to the model | 22.4% | 95.3% | 80.4% |
+
+**Typical error** is the median error across garments. Predicting $120 for a $100 item counts as a 20% error. So does predicting $100 for a $120 item.
+
+**Within a factor of two** means the prediction was between half and twice the list price. For a $100 item, that means $50 to $200.
 
 ## Use it
 
@@ -53,7 +54,7 @@ print(recs[0]["math"]["check"]); print(recs[0]["narration"]["text"])
 4. **Combine:** a gradient-boosted combiner per kind of input (photo; photo + brand; photo + a brand without price
    history), trained on out-of-fold expert outputs. Brand price levels come from other products' prices and, for unseen
    brands, from other shops' prices (Wai Han's external catalogs).
-5. **Range:** quantile combiners with a conformal correction, so the 80% range holds the true price 80% of the time.
+5. **Set the price range.** Predict a lower and upper price, then adjust the ranges on separate examples to target 80% coverage.
 6. **Explain:** exact TreeSHAP on the combiner, turned into dollar lines that add up to the price to the cent; Jintong
    Hou's narrator writes the receipt in plain English and checks every sentence against it.
 

@@ -1,51 +1,58 @@
-# Garment price predictions
+# How much of a garment's price can you see?
 
-We gave the model a photo and the garment type, then added the brand name. We kept all colors of each test product out of training. Prices are in whole US dollars.
+We asked the model to predict the list price from one photo and the garment type. Then we gave it the brand name and asked again.
 
-## Close estimates from a single photo
+## Two velvet jackets, $4,197 apart
 
-| | <img src="images/cp-company-shorts.jpg" width="150" alt="Red drawstring shorts"><br>C.P. Company shorts | <img src="images/needles-jacket.jpg" width="150" alt="Patterned zip jacket"><br>Needles jacket | <img src="images/miu-miu-dress.jpg" width="150" alt="Pale blue belted dress"><br>Miu Miu dress |
-|:---|:---:|:---:|:---:|
-| List price | **$237** | **$359** | **$2,344** |
-| Photo alone | $226 | $404 | $2,546 |
-| Photo and brand | $207 | $449 | $2,747 |
-
-The model came within $11 on the shorts. Giving it the brand name [improved accuracy overall](../README.md#results-held-out), but made all three estimates here worse.
-
-## Two white shirts, $776 apart
-
-| | <img src="images/boggi-milano-shirt.jpg" width="188" alt="White shirt with a curved hem"><br>Boggi Milano | <img src="images/prada-shirt.jpg" width="188" alt="White shirt with a straight hem"><br>Prada |
+| | <img src="images/tagliatore-jacket.jpg" width="148" alt="Burgundy velvet dinner jacket with rounded black lapels and a small neck label"><br>Tagliatore | <img src="images/brunello-cucinelli-jacket.jpg" width="148" alt="Burgundy velvet dinner jacket with pointed black lapels"><br>Brunello Cucinelli |
 |:---|:---:|:---:|
-| List price | **$162** | **$938** |
-| Photo alone | $165 | $776 |
-| Photo and brand | $163 | $949 |
+| Actual list price | **$744** | **$4,941** |
+| Predicted price<br>(photo alone) | $792 | $4,604 |
 
-*We adjusted the contrast and background of both shirt photos for display only.*
+Both estimates were **within 7%**. When we blurred the area around the Tagliatore neck label in a separate test, the model guessed Brunello Cucinelli and more than tripled its estimate.
 
-Neither shirt has a visible logo. The model priced the Prada shirt $162 too low, enough to buy the other shirt. Giving it the brand name cut the error to $11.
+## Why did the model price a plain white shirt at $776?
 
-For Prada, the model predicted an **80% range of $549 to $1,145** from the photo alone. Across 71,515 test photos, 80.5% of list prices fell inside these ranges.
+Neither shirt has a visible logo. Both [price breakdowns](../master_price_predictor/receipt.py) start at the median shirt price of $469.
 
-## Where the model went wrong
-
-| | <img src="images/amir-slama-dress.jpg" width="150" alt="Red sleeveless dress"><br>Amir Slama dress | <img src="images/levis-bomber.jpg" width="150" alt="Brown suede bomber jacket"><br>Levi's Made &amp; Crafted | <img src="images/thom-browne-trousers.jpg" width="150" alt="Gray trousers with embroidered legs"><br>Thom Browne |
-|:---|:---:|:---:|:---:|
-| List price | **$141** | **$1,314** | **$11,371** |
-| Photo alone | $274 | $622 | $2,956 |
-| Photo and brand | $354 | $445 | $3,786 |
-
-Even with the brand name, the model priced the dress at more than twice its list price. It valued the suede bomber and embroidered trousers at about a third of theirs.
-
-## When the model couldn't name the brand
-
-In a [separate experiment](../garment_pricing_engine/docs/VALUATION_REPORT.md), a second model returned "unknown" for both brands. It estimated each price by combining prices across likely brands.
-
-| | <img src="images/eleventy-trousers.jpg" width="188" alt="Light pleated trousers"><br>Eleventy trousers | <img src="images/moncler-grenoble-jacket.jpg" width="188" alt="Red hooded puffer jacket"><br>Moncler Grenoble jacket |
+| | <img src="images/boggi-milano-shirt.jpg" width="148" alt="Plain white shirt with a curved hem"><br>Boggi Milano | <img src="images/prada-shirt.jpg" width="148" alt="Plain white shirt with a straighter hem"><br>Prada |
 |:---|:---:|:---:|
-| List price | **$499** | **$2,093** |
-| Estimate | $513 | $916 |
-| 80% range | $211 to $1,400 | $286 to $3,055 |
+| Median shirt price | $469 | $469 |
+| Brand clues in the photo | −$181 | +$337 |
+| This shirt relative to<br>the brand's usual shirts | −$123 | −$30 |
+| **Predicted price**<br>(photo alone) | **$165** | **$776** |
+| Actual list price | $162 | $938 |
 
-Both ranges included the list price. The model was $14 high on the trousers and $1,177 low on the jacket.
+Prada was the top guess at **26% confidence**. The model also weighed prices from other likely brands. Those brand clues account for most of the $611 gap between the predictions.
 
-[Photos and list prices from Farfetch](../README.md#data-and-credits) · [How we tested the main model](../master_price_predictor/report_figs.py)
+The Prada shirt's $938 list price fell inside the **80% price range of $549 to $1,145**. Across all test photos, the ranges included 80.5% of list prices.
+
+## What changes when we name the brand?
+
+Confirming Prada raised the prediction by **$173**, from $776 to $949. That put it $11 above the list price.
+
+| | <img src="images/ps-paul-smith-shirt.jpg" width="148" alt="Blue and white striped shirt with a white lower panel"><br>PS Paul Smith shirt | <img src="images/brunello-cucinelli-trousers.jpg" width="148" alt="Metallic brown wide-leg trousers"><br>Brunello Cucinelli trousers |
+|:---|:---:|:---:|
+| Actual list price | **$319** | **$2,269** |
+| Predicted price<br>(photo alone) | $628 | About $850 |
+| Predicted price<br>(photo and brand name) | $270 | $2,390 |
+
+Naming PS Paul Smith more than halved the shirt estimate. The photo alone got the model close on the Brunello Cucinelli jacket. For the trousers, the name cut the error from over $1,400 to $121.
+
+Across [71,515 test garments](../README.md#results-held-out), giving the brand name reduced the typical error from **22.7% to 16.7%**.
+
+## What does a front photo leave out?
+
+| | <img src="images/amir-slama-dress.jpg" width="138" alt="Red sleeveless dress"><br>Amir Slama | <img src="images/levis-bomber.jpg" width="138" alt="Brown suede bomber jacket"><br>Levi's Made &amp; Crafted | <img src="images/thom-browne-trousers.jpg" width="138" alt="Gray trousers with embroidered legs"><br>Thom Browne |
+|:---|:---:|:---:|:---:|
+| Actual list price | **$141** | **$1,314** | **$11,371** |
+| Predicted price<br>(photo alone) | $274 | $622 | $2,956 |
+| Predicted price<br>(photo and brand name) | $354 | $445 | $3,786 |
+
+The model ranked all three correctly. With the brand names, it priced the dress at more than twice its list price and the trousers at about a third of theirs.
+
+The embroidery is visible. The fabric quality and labor are harder to judge. For garments priced at $3,000 or more, the typical error from the photo alone rose to **41%**.
+
+[Photos and list prices from Farfetch](../README.md#data-and-credits) · [How we tested the model](../master_price_predictor/report_figs.py)
+
+*Prices are in US dollars. We adjusted the shirt photos for display only.*
