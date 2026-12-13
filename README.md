@@ -1,8 +1,9 @@
 # Flat-lay price predictor
 
-Estimate a garment's **list price from one front flat-lay photo**, optionally with its brand name. The model returns a
-price and an 80% price range. It can also return a **math receipt**, which splits the price into dollar amounts that add
-up exactly, and a **checked plain-English explanation** of that receipt.
+**[Which white shirt costs $938?](docs/guess-the-price.md)** Pick the pricier item in three pairs, then compare your guesses with the model's.
+
+Give the model a front photo of a garment laid flat and its type. It predicts the list price and an 80% price range.
+You can also supply the brand or ask for a breakdown of the estimate in dollars and plain English.
 
 DAF CV final project (Linkai Shao, Jintong Hou, Wai Han, Daixuan Li). Trained weights:
 [huggingface.co/linsha1/flatlay-price-predictor](https://huggingface.co/linsha1/flatlay-price-predictor).
