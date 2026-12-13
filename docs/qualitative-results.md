@@ -53,6 +53,12 @@ The model ranked all three correctly. With the brand names, it priced the dress 
 
 The embroidery is visible. The fabric quality and labor are harder to judge. For garments priced at $3,000 or more, the typical error from the photo alone rose to **41%**.
 
+## Bottom line
+
+**The model can often tell which garment costs more, although predicting the exact price is harder.**
+
+From the photos alone, the model correctly picked the more expensive of the two white shirts. Its first estimate was $162 too low. Once we told it the brand was Prada, it came within **$11 of the list price**.
+
 [Photos and list prices from Farfetch](../README.md#data-and-credits) · [How we tested the model](../master_price_predictor/report_figs.py)
 
 *Prices are in US dollars. We adjusted the shirt photos for display only.*
