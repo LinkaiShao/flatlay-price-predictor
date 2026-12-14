@@ -63,6 +63,8 @@ print(recs[0]["math"]["check"]); print(recs[0]["narration"]["text"])
 The core of the project, not the whole research codebase.
 
 - **`master_price_predictor/`**: the master price predictor, i.e. the system that produced the published model.
+- [**SmolVLM photo demo and receipt checks**](master_price_predictor/narrator/) by Jintong Hou. Inspect raw garment descriptions, see which details survive filtering and run offline tests.
+- [**Image-only price ranking**](visual_ranking/) by Jintong Hou. Compare frozen DINOv2 features from full images, random jacket crops and targeted close-ups on held-out brands.
 - **`data_curation/`**: how the dataset was built.
 - **`garment_pricing_engine/`**: Wai Han's visual brand detective, calibrated external price catalogs, photo-conditioned fallback, and within-brand ranker (matches `waihankan/garment-pricing-engine@e7b0b26`; weights and tables on [Hugging Face](https://huggingface.co/waihan/garment-pricing-artifacts)).
 
