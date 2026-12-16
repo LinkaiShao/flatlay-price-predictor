@@ -1,0 +1,60 @@
+{
+ "train": {
+  "items": 54152,
+  "brands": 1927,
+  "images": 107398,
+  "by_type": {
+   "jacket": 13622,
+   "shirt": 8683,
+   "pants": 19148,
+   "shorts": 3036,
+   "dress": 9663
+  },
+  "by_source": {
+   "us2026": 8046,
+   "sg2023": 46106
+  }
+ },
+ "val": {
+  "items": 6723,
+  "brands": 85,
+  "images": 13247,
+  "by_type": {
+   "jacket": 1616,
+   "shirt": 1064,
+   "pants": 2284,
+   "shorts": 394,
+   "dress": 1365
+  },
+  "by_source": {
+   "sg2023": 5868,
+   "us2026": 855
+  }
+ },
+ "test": {
+  "items": 11970,
+  "brands": 128,
+  "images": 23730,
+  "by_type": {
+   "jacket": 3445,
+   "shirt": 1956,
+   "pants": 4179,
+   "shorts": 751,
+   "dress": 1639
+  },
+  "by_source": {
+   "sg2023": 10307,
+   "us2026": 1663
+  }
+ },
+ "config": {
+  "seed": 0,
+  "min_items_for_eval_brand": 10,
+  "val_frac": 0.1,
+  "test_frac": 0.15,
+  "shots": 5
+ },
+ "brands_raw": 2875,
+ "brands_norm": 2140,
+ "hardlinks_created": 144375
+}

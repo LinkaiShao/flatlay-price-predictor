@@ -1,0 +1,1 @@
+{"kind": "timm", "name": "vit_large_patch14_reg4_dinov2.lvd142m", "size": [448, 336], "params_M": 304.4, "img_per_s": [101.0, 99.9, 100.9, 102.3], "dim": 1024, "gpu_mem_GB": 1.89}

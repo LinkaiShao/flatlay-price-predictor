@@ -1,0 +1,44 @@
+base=standin  items 72845  not-in-catalog items 3456 (642 brands), clean 282 (10 brands)
+  fold 0 done
+  fold 1 done
+  fold 2 done
+  fold 3 done
+  fold 4 done
+
+== clean: val+test brands outside the catalogs: 282 items, 10 brands   (MdSA, lower is better; 95% CI by resampling brands)
+  photo only (= v1.1 today)                             49.6%   within 2x  79.4%
+  + fallback: name (1 photo)                            40.4%   within 2x  81.9%   vs photo only  -9.2 [-15.6, +8.0]   neighbour level alone  34.2%
+  + fallback: desc (1 photo)                            49.0%   within 2x  80.1%   vs photo only  -0.6 [-3.9, +4.4]   neighbour level alone  60.0%
+  + fallback: desc (5 photos)                           47.7%   within 2x  79.8%   vs photo only  -1.9 [-8.8, +2.5]   neighbour level alone  50.0%
+  + fallback: frozen photo (1 photo)                    48.7%   within 2x  78.7%   vs photo only  -0.9 [-2.1, +1.8]   neighbour level alone  53.3%
+  + fallback: frozen photo (5 photos)                   38.7%   within 2x  81.6%   vs photo only -10.9 [-15.0, -2.0]   neighbour level alone  44.6%
+  + fallback: ours photo (1 photo)                      47.6%   within 2x  80.9%   vs photo only  -2.1 [-7.3, +2.6]   neighbour level alone  47.4%
+  + fallback: ours photo (5 photos)                     38.9%   within 2x  85.1%   vs photo only -10.7 [-16.1, -3.3]   neighbour level alone  36.1%
+  + fallback: ours photo+name (1 photo)                 39.0%   within 2x  83.7%   vs photo only -10.7 [-14.6, -2.5]   neighbour level alone  38.6%
+  + fallback: ours photo+name (5 photos)                35.1%   within 2x  87.2%   vs photo only -14.6 [-18.5, -0.8]   neighbour level alone  38.6%
+  + fallback: ours photo+desc (1 photo)                 48.3%   within 2x  80.9%   vs photo only  -1.3 [-4.1, +3.3]   neighbour level alone  47.8%
+  + fallback: ours photo+desc (5 photos)                40.5%   within 2x  84.0%   vs photo only  -9.2 [-12.4, -1.9]   neighbour level alone  40.0%
+  + fallback: name+desc (1 photo)                       40.4%   within 2x  84.8%   vs photo only  -9.3 [-14.6, +0.9]   neighbour level alone  32.9%
+  + fallback: name+desc (5 photos)                      38.8%   within 2x  87.2%   vs photo only -10.8 [-14.9, +3.0]   neighbour level alone  36.5%
+  + fallback: ours photo+name+desc (1 photo)            38.3%   within 2x  84.0%   vs photo only -11.3 [-13.4, -0.7]   neighbour level alone  39.5%
+  + fallback: ours photo+name+desc (5 photos)           36.7%   within 2x  87.2%   vs photo only -12.9 [-17.4, +1.3]   neighbour level alone  38.6%
+  + fallback: ALL neighbour sets together (5 photos)    38.3%   within 2x  86.2%   vs photo only -11.3 [-19.2, +9.5]
+
+== all brands outside the catalogs: 3456 items, 642 brands   (MdSA, lower is better; 95% CI by resampling brands)
+  photo only (= v1.1 today)                             55.9%   within 2x  70.9%
+  + fallback: name (1 photo)                            52.4%   within 2x  73.8%   vs photo only  -3.5 [-10.6, +6.3]   neighbour level alone  77.9%
+  + fallback: desc (1 photo)                            55.6%   within 2x  71.4%   vs photo only  -0.2 [-1.2, +1.1]   neighbour level alone  66.2%
+  + fallback: desc (5 photos)                           53.4%   within 2x  72.3%   vs photo only  -2.4 [-5.9, +0.0]   neighbour level alone  64.5%
+  + fallback: frozen photo (1 photo)                    55.8%   within 2x  71.1%   vs photo only  -0.0 [-0.8, +0.7]   neighbour level alone  55.4%
+  + fallback: frozen photo (5 photos)                   50.7%   within 2x  74.3%   vs photo only  -5.1 [-9.9, -1.7]   neighbour level alone  54.9%
+  + fallback: ours photo (1 photo)                      54.7%   within 2x  71.8%   vs photo only  -1.1 [-2.5, +1.8]   neighbour level alone  57.4%
+  + fallback: ours photo (5 photos)                     53.1%   within 2x  72.8%   vs photo only  -2.8 [-8.6, +1.5]   neighbour level alone  55.1%
+  + fallback: ours photo+name (1 photo)                 50.8%   within 2x  73.5%   vs photo only  -5.0 [-7.5, -1.5]   neighbour level alone  64.9%
+  + fallback: ours photo+name (5 photos)                49.8%   within 2x  75.2%   vs photo only  -6.1 [-10.0, -1.7]   neighbour level alone  66.2%
+  + fallback: ours photo+desc (1 photo)                 54.4%   within 2x  72.0%   vs photo only  -1.4 [-2.8, +0.6]   neighbour level alone  56.5%
+  + fallback: ours photo+desc (5 photos)                52.4%   within 2x  72.9%   vs photo only  -3.5 [-9.8, +1.8]   neighbour level alone  56.2%
+  + fallback: name+desc (1 photo)                       52.4%   within 2x  73.9%   vs photo only  -3.5 [-10.5, +3.8]   neighbour level alone  60.9%
+  + fallback: name+desc (5 photos)                      49.3%   within 2x  76.4%   vs photo only  -6.5 [-16.5, +3.0]   neighbour level alone  63.2%
+  + fallback: ours photo+name+desc (1 photo)            51.4%   within 2x  73.5%   vs photo only  -4.5 [-7.6, -1.7]   neighbour level alone  63.7%
+  + fallback: ours photo+name+desc (5 photos)           51.0%   within 2x  74.6%   vs photo only  -4.9 [-8.7, -0.9]   neighbour level alone  67.1%
+  + fallback: ALL neighbour sets together (5 photos)    54.8%   within 2x  72.8%   vs photo only  -1.1 [-12.8, +16.9]

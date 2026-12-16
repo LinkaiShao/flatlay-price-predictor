@@ -1,0 +1,1 @@
+{"kind": "oclip", "name": "('ViT-gopt-16-SigLIP2-384', 'webli')", "size": [384, 384], "params_M": 1163.7, "img_per_s": [19.5], "dim": 1536, "gpu_mem_GB": 7.57}

@@ -1,0 +1,12 @@
+=== 04:38:26 pe_l336
+RESULT pe_l336 {'5shot_macro': 33.32, '1shot_macro': 17.7} {'kind': 'oclip', 'name': "('PE-Core-L-14-336', 'meta')", 'size': [336, 336], 'params_M': 317.2, 'img_per_s': [53.0], 'dim': 1024, 'gpu_mem_GB': 2.69}
+=== 04:40:54 siglip2_so512
+RESULT siglip2_so512 {'5shot_macro': 37.67, '1shot_macro': 20.14} {'kind': 'oclip', 'name': "('ViT-SO400M-16-SigLIP2-512', 'webli')", 'size': [512, 512], 'params_M': 428.8, 'img_per_s': [21.2], 'dim': 1152, 'gpu_mem_GB': 4.6}
+=== 04:46:37 dfn_h378
+RESULT dfn_h378 {'5shot_macro': 36.51, '1shot_macro': 19.64} {'kind': 'oclip', 'name': "('ViT-H-14-378-quickgelu', 'dfn5b')", 'size': [378, 378], 'params_M': 632.7, 'img_per_s': [23.7], 'dim': 1024, 'gpu_mem_GB': 4.02}
+=== 04:51:40 siglip2_g384
+RESULT siglip2_g384 {'5shot_macro': 40.15, '1shot_macro': 21.31} {'kind': 'oclip', 'name': "('ViT-gopt-16-SigLIP2-384', 'webli')", 'size': [384, 384], 'params_M': 1163.7, 'img_per_s': [19.5], 'dim': 1536, 'gpu_mem_GB': 7.57}
+=== 04:58:04 pe_g448
+RESULT pe_g448 {'5shot_macro': 38.1, '1shot_macro': 20.32} {'kind': 'oclip', 'name': "('PE-Core-bigG-14-448', 'meta')", 'size': [448, 448], 'params_M': 1882.0, 'img_per_s': [6.2], 'dim': 1280, 'gpu_mem_GB': 9.79}
+=== 05:16:34 mc2_g378
+=== 05:17:24 ALL DONE
